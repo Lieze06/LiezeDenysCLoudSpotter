@@ -1,0 +1,147 @@
+/* =========================================================
+   VOORPAGINA — "A world above us"
+   De plaatsing komt uit het Illustrator-ontwerp (1280 × 1024).
+   Elke wolk krijgt haar eigen waarden via style="--cx: …" in index.html.
+   ========================================================= */
+
+.lucht {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--lucht);
+  touch-action: none;            /* gsm: slepen = wind, niet scrollen of zoomen */
+  user-select: none;
+  -webkit-user-select: none;
+
+  /* schaal van het ontwerp: past 1280 × 1024 binnen het scherm */
+  --s: calc(min(100vw, 125dvh) / 1280);
+  --label-schaal: 1;
+  --label-wazig: 2.2px;
+}
+
+/* ---------- Een wolk ---------- */
+.wolk {
+  position: absolute;
+  left: calc(var(--cx) * 1%);
+  top: calc(var(--cy) * 1%);
+  width: calc(var(--w) * var(--s));
+  aspect-ratio: 1 / var(--ratio);
+  translate: -50% -50%;          /* middelpunt op --cx/--cy; script.js zet de beweging in 'transform' */
+  z-index: 1;
+  border-radius: 50%;            /* klikzone = ovaal, niet de lege hoeken van het beeld */
+  cursor: pointer;
+  outline: none;
+  will-change: transform;
+}
+
+.wolk__lucht {
+  position: absolute;
+  inset: 0;
+  transition:
+    transform 1.1s var(--zacht),
+    opacity .8s var(--zacht),
+    filter .8s var(--zacht);
+}
+
+.wolk__beeld {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Het label: licht wazig tot je de wolk aanraakt */
+.wolk__label {
+  position: absolute;
+  left: calc(var(--lx) * 1%);
+  top: calc(var(--ly) * 1%);
+  width: calc(var(--lw) * 1% * var(--label-schaal));
+  height: auto;
+  translate: -50% -50%;
+  fill: var(--label);
+  overflow: visible;
+  pointer-events: none;
+  filter: blur(var(--label-wazig));
+  opacity: .82;
+  transition:
+    filter .7s var(--zacht),
+    opacity .7s var(--zacht),
+    transform 1.1s var(--zacht);
+}
+
+/* Hover, toetsenbordfocus of vinger op de wolk */
+.wolk.is-actief {
+  z-index: 3;
+}
+
+.wolk.is-actief .wolk__lucht {
+  transform: scale(1.07);
+}
+
+.wolk.is-actief .wolk__label {
+  filter: blur(0);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* Zichtbare focus voor wie met het toetsenbord navigeert */
+.wolk:focus-visible .wolk__lucht {
+  filter: drop-shadow(0 0 16px rgba(255, 255, 255, .85));
+}
+
+/* ---------- Klik: de wolk lost op in de lucht ---------- */
+.wolk.is-vertrek {
+  z-index: 4;
+}
+
+.wolk.is-vertrek .wolk__lucht {
+  transform: scale(1.45);
+  opacity: 0;
+  filter: blur(14px);
+  transition-duration: .9s;
+}
+
+.wolk.is-vertrek .wolk__label {
+  filter: blur(0);
+  opacity: 0;
+  transform: scale(1.3);
+  transition-duration: .6s;
+}
+
+.lucht.is-vertrek .wolk:not(.is-vertrek) {
+  opacity: .55;
+  transition: opacity .9s var(--zacht);
+}
+
+/* De verborgen SVG met filters neemt geen plaats in */
+.filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ---------- Gsm (scherm rechtop) ----------
+   Andere compositie: de wolken zigzaggen van boven naar onder. */
+@media (max-aspect-ratio: 4/5) {
+  .lucht {
+    --label-schaal: 1.45;
+    --label-wazig: 1.6px;
+  }
+
+  .wolk {
+    left: calc(var(--mx) * 1%);
+    top: calc(var(--my) * 1%);
+    width: min(calc(var(--mw) * 1vw), calc(var(--mw) * .46dvh));
+  }
+
+}
+
+/* ---------- Minder beweging ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .wolk.is-vertrek .wolk__lucht {
+    transform: none;
+    filter: none;
+  }
+}

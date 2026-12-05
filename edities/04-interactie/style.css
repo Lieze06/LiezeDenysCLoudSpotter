@@ -1,0 +1,18 @@
+/* Editie 4 — Interactie
+   Eigen vormgeving van deze editie. De basis (kleuren, terugwolkje) staat in assets/css/base.css. */
+
+.editie__inhoud {
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100dvh;
+}
+
+/* Tijdelijk, tot het ontwerp klaar is */
+.binnenkort {
+  font-family: var(--font-titel);
+  font-weight: 700;
+  font-size: clamp(20px, 4vw, 44px);
+  filter: blur(2px);
+  opacity: .8;
+}

@@ -1,0 +1,98 @@
+/* =========================================================
+   CLOUDSPOTTER — gedeelde basis voor alle pagina's
+   Kleuren, reset, "geen scroll" en het terugwolkje.
+   ========================================================= */
+
+:root {
+  --lucht: #0070be;        /* het blauw uit het ontwerp */
+  --wit: #ffffff;
+  --label: #0070be;        /* kleur van de labels in de wolken */
+
+  /* Lettertype voor de titel (nog te bevestigen) */
+  --font-titel: "Trebuchet MS", "Avenir Next", system-ui, sans-serif;
+
+  --zacht: cubic-bezier(.22, .61, .36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;              /* standaard nergens scrollen */
+  background: var(--lucht);
+  color: var(--wit);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  height: 100dvh;                /* gsm: houdt rekening met de adresbalk */
+  overscroll-behavior: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Verborgen voor het oog, wel leesbaar voor schermlezers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Het terugwolkje (op elke editie) ---------- */
+.terug {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 100;
+  width: 66px;
+  aspect-ratio: 132 / 100;
+  transition: transform .5s var(--zacht), filter .5s var(--zacht);
+  animation: terug-zweef 7s ease-in-out infinite;
+}
+
+.terug img {
+  width: 100%;
+  height: 100%;
+}
+
+.terug:hover,
+.terug:focus-visible {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, .55));
+  outline: none;
+}
+
+@keyframes terug-zweef {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 3px -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .2s !important;
+  }
+}
