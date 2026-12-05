@@ -1,0 +1,26 @@
+/* =========================================================
+   EDITIE 1 — Wolken en wind
+   Een rustige blauwe lucht (uit het ontwerp), het woord "Wolken"
+   opgebouwd uit wolkenpluimen, en een spoor van "Wind" achter de muis.
+   ========================================================= */
+
+body.editie-1 {
+  background: #4a86f5 url("img/lucht.jpg") center top / cover no-repeat;
+}
+
+.lucht {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  display: block;
+  touch-action: none;      /* gsm: slepen = wind, niet scrollen */
+  cursor: default;
+}
+
+.bron {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
