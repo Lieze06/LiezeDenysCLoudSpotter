@@ -1,18 +1,199 @@
 /* Editie 6 — De kaart
-   Eigen vormgeving van deze editie. De basis (kleuren, terugwolkje) staat in assets/css/base.css. */
+   De basis (kleuren, terugwolkje) staat in assets/css/base.css. */
 
-.editie__inhoud {
-  display: grid;
-  place-items: center;
-  width: 100vw;
-  height: 100dvh;
+:root {
+  --kaart-blauw: #0070be;   /* lijnen en tekst uit het ontwerp */
+  --kaart-geel: #f9ff95;    /* pinnetjes en venster uit het ontwerp */
+  --kaart-nacht: #0f1240;   /* achtergrond van de satellietfoto's */
 }
 
-/* Tijdelijk, tot het ontwerp klaar is */
-.binnenkort {
-  font-family: var(--font-titel);
+body.editie-6 {
+  background: #3aaefe;
+}
+
+/* ---------- De wereld (drie gestapelde SVG-lagen) ---------- */
+
+.wereld {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;          /* knijpen en slepen doen we zelf */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.wereld.kan-slepen { cursor: grab; }
+.wereld.sleept { cursor: grabbing; }
+
+.laag {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.laag-kaart,
+.laag-satellieten { pointer-events: none; }
+
+.k-blauw { fill: var(--kaart-blauw); }
+
+/* het getekende spoor achter de satellieten (stippellijn zoals in het ontwerp) */
+.spoor {
+  fill: none;
+  stroke: var(--kaart-blauw);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.k-geel  { fill: var(--kaart-geel); }
+
+/* ---------- Pinnetjes ---------- */
+
+.pin { cursor: pointer; outline: none; }
+.pin__raak { fill: transparent; }
+.pin__vorm {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform .35s var(--zacht, ease);
+}
+.pin:hover .pin__vorm,
+.pin:focus-visible .pin__vorm { transform: translateY(-3px) scale(1.12); }
+.pin.is-open .pin__vorm { transform: translateY(-3px) scale(1.18); }
+.pin:focus-visible .pin__raak {
+  stroke: var(--kaart-geel);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+/* ---------- Zwevend venster met het satellietbeeld ----------
+   Maten in "ontwerp-eenheden" (--u = pixels per eenheid), zodat het venster
+   dezelfde verhoudingen heeft als in het ontwerp (401,6 × 238). */
+
+.beeld {
+  --u: 1px;
+  position: fixed;
+  z-index: 20;
+  left: 0;
+  top: 0;
+  width: calc(401.6 * var(--u));
+  height: calc(238 * var(--u));
+  background: var(--kaart-geel);
+  box-shadow: 0 calc(14 * var(--u)) calc(40 * var(--u)) rgba(0, 45, 100, .28);
+  opacity: 0;
+  transform: translateY(calc(12 * var(--u))) scale(.98);
+  transition: opacity .35s ease, transform .45s var(--zacht, ease);
+}
+.beeld[hidden] { display: none; }
+.beeld.is-zichtbaar { opacity: 1; transform: none; }
+
+.beeld__foto {
+  position: absolute;
+  top: calc(16 * var(--u));
+  right: calc(16 * var(--u));
+  display: flex;
+  justify-content: flex-end;
+  transition: opacity .25s ease;
+}
+.beeld__foto img {
+  display: block;
+  max-width: calc(300 * var(--u));
+  max-height: calc(206 * var(--u));
+  width: auto;
+  height: auto;
+  background: var(--kaart-nacht);
+}
+.beeld.wisselt .beeld__foto,
+.beeld.wisselt .beeld__naam { opacity: 0; }
+
+/* Tijdelijke plek voor een foto die nog ontbreekt */
+.beeld__leeg {
+  width: calc(206 * var(--u));
+  height: calc(206 * var(--u));
+  background: var(--kaart-nacht);
+  color: var(--kaart-geel);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font: 600 calc(13 * var(--u)) / 1.3 var(--font-titel);
+  opacity: .9;
+}
+
+.beeld__naam {
+  position: absolute;
+  left: calc(10 * var(--u));
+  bottom: calc(9 * var(--u));
+  margin: 0;
+  color: var(--kaart-blauw);
+  font-family: "decoy", "Decoy", "Rockwell", "Roboto Slab", Georgia, serif;
   font-weight: 700;
-  font-size: clamp(20px, 4vw, 44px);
-  filter: blur(2px);
-  opacity: .8;
+  font-size: calc(21 * var(--u));
+  line-height: 1;
+  transition: opacity .25s ease;
+}
+
+.beeld__sluit {
+  position: absolute;
+  top: calc(-14 * var(--u));
+  right: calc(-14 * var(--u));
+  width: max(32px, calc(30 * var(--u)));
+  height: max(32px, calc(30 * var(--u)));
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--kaart-blauw);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform .3s var(--zacht, ease);
+}
+.beeld__sluit:hover { transform: scale(1.1) rotate(90deg); }
+.beeld__sluit:focus-visible { outline: 2px dashed var(--kaart-blauw); outline-offset: 3px; }
+.beeld__sluit svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: var(--kaart-geel);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ---------- Knop: terug naar de hele wereld ---------- */
+
+.herstel {
+  position: fixed;
+  z-index: 15;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--kaart-geel);
+  box-shadow: 0 4px 14px rgba(0, 45, 100, .22);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(.7);
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s var(--zacht, ease);
+}
+.herstel.is-zichtbaar { opacity: 1; transform: none; pointer-events: auto; }
+.herstel:hover { transform: scale(1.08); }
+.herstel:focus-visible { outline: 2px dashed var(--kaart-geel); outline-offset: 3px; }
+.herstel svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--kaart-blauw);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.terug { z-index: 25; }
+
+@media (prefers-reduced-motion: reduce) {
+  .beeld, .beeld__foto, .beeld__naam, .pin__vorm, .herstel, .beeld__sluit { transition: none; }
 }
