@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cloudspotter — Editie 7: Een lucht die verandert in een droom</title>
+  <meta name="theme-color" content="#2a8cf0">
+  <link rel="icon" href="../../assets/img/wolkje.png">
+  <link rel="preload" as="image" href="img/lucht-dag.jpg">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="editie editie-7 dag">
+
+  <h1 class="sr-only">Een lucht die verandert in een droom</h1>
+
+  <div class="droomwereld" id="wereld">
+    <!-- De twee luchten: blauw overdag, roze in de droom (crossfade) -->
+    <div class="lucht lucht--dag"></div>
+    <div class="lucht lucht--droom" id="lucht-droom"></div>
+
+    <!-- De wolk met het hartje: blijft altijd staan, zweeft zachtjes -->
+    <div class="hartwolk" id="hartwolk">
+      <div class="hartwolk__zweef"><img src="img/hartwolk.webp" alt=""></div>
+    </div>
+
+    <!-- Het bed: staat altijd vast in het midden -->
+    <img class="bed" id="bed" src="img/bed.webp" alt="">
+
+    <!-- Hier vliegen de voorwerpen (script.js) -->
+    <div class="voorwerpen" id="voorwerpen"></div>
+  </div>
+
+  <!-- Terug naar de voorpagina -->
+  <a class="terug" href="../../" aria-label="Terug naar de voorpagina">
+    <img src="../../assets/img/wolkje.png" alt="">
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
