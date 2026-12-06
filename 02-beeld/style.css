@@ -1,0 +1,66 @@
+/* =========================================================
+   EDITIE 2 — Wat zie jij in de wolken?
+   Een museummuur met drie wolkenfoto's. De muur is jouw Illustrator-ontwerp
+   (1280 × 1024); op brede schermen loopt het behang en de plint gewoon door.
+   ========================================================= */
+
+body.editie-2 {
+  background-color: #dedfe1;           /* gemiddelde kleur van het behang */
+  background-image: url("img/behang-tegel.jpg");
+  background-repeat: repeat;
+  /* script.js zet de juiste grootte en positie, zodat het behang naadloos aansluit */
+}
+
+.zaal {
+  position: fixed;
+  inset: 0;
+}
+
+/* De muur vult het scherm zonder iets af te snijden */
+.muur {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* De drie onzichtbare vlakken waarop je hovert of tikt */
+.kader {
+  fill: transparent;
+  stroke: none;
+  cursor: pointer;
+  outline: none;
+  pointer-events: all;
+}
+
+/* Zichtbare focus voor toetsenbordgebruikers, zonder het ontwerp te storen */
+.kader:focus-visible {
+  stroke: rgba(0, 27, 220, 0.35);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+
+/* ---------- Gsm (scherm rechtop) ----------
+   De drie kaders staan onder elkaar; elk is een uitsnede van dezelfde muur. */
+@media (max-aspect-ratio: 9/10) {
+  .zaal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: max(56px, env(safe-area-inset-top)) 0 max(14px, env(safe-area-inset-bottom));
+  }
+
+  .muur {
+    width: min(92vw, calc((100dvh - 90px) / 2.3));
+    height: auto;
+    flex: none;
+  }
+
+
+  /* het behang komt van de achtergrond, zodat het tussen de kaders naadloos doorloopt */
+  .muur .behang {
+    display: none;
+  }
+
+}
