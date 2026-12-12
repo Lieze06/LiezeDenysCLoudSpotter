@@ -200,3 +200,13 @@ body.maakt-kolk { cursor: grabbing; }
   background: rgba(255, 70, 50, .55);
   box-shadow: 0 0 10px 3px rgba(255, 80, 40, .75);
 }
+
+/* op gsm: geen ventilator en geen kabel, enkel blazen */
+body.gsm .ventilator, body.gsm .kabel { display: none; }
+/* het windknopje is daar het enige: het ademt zachtjes tot je erop tikt */
+body.gsm .adem:not(.is-aan) { animation: adem-roep 2.4s ease-in-out infinite; }
+@keyframes adem-roep {
+  0%, 100% { box-shadow: 0 4px 14px rgba(0, 40, 120, .18), 0 0 0 0 rgba(255, 255, 255, .6); }
+  50%      { box-shadow: 0 4px 14px rgba(0, 40, 120, .18), 0 0 0 12px rgba(255, 255, 255, 0); }
+}
+@media (prefers-reduced-motion: reduce) { body.gsm .adem:not(.is-aan) { animation: none; } }

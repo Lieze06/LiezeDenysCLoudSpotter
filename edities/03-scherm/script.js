@@ -7,7 +7,7 @@
    - draaiknop: blazen (wolken waaien weg) of zuigen (wolken worden opgezogen)
    - houd de lucht ergens ingedrukt: je maakt een draaikolk die de wolken laat rondtollen
    - er komen altijd nieuwe wolken bij, dus je kan blijven wegblazen
-   - op gsm: tik op het windknopje en blaas in je gsm (microfoon) om de wolken weg te duwen
+   - op gsm is er geen ventilator: tik op het windknopje en blaas in je gsm (microfoon) om de wolken weg te duwen
    ========================================================= */
 (() => {
   'use strict';
@@ -38,6 +38,9 @@
   const knop = $('knop'), toetsen = [...document.querySelectorAll('.toets')];
   const zakEl = $('zak'), zakWolken = $('zakWolken');
   const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // op gsm is er geen ventilator: daar kan je enkel blazen (in de microfoon)
+  const GSM = matchMedia('(pointer: coarse)').matches;
+  document.body.classList.toggle('gsm', GSM);
   const rnd = (a, b) => a + Math.random() * (b - a);
   const klem = (v, a, b) => Math.min(b, Math.max(a, v));
   let W = innerWidth, H = innerHeight, dpr = 1;
@@ -121,6 +124,7 @@
   /* ---------- Draaikolk: houd de lucht ingedrukt ---------- */
   const kolk = { x: 0, y: 0, kracht: 0, aan: false, draai: 1, id: null, vx: 0, vy: 0, deeltjes: [] };
   addEventListener('pointerdown', e => {
+    if (GSM) return;                                   // op gsm: enkel blazen
     if (e.target.closest('.ventilator, .terug, a, button')) return;
     kolk.aan = true; kolk.id = e.pointerId; kolk.x = e.clientX; kolk.y = e.clientY; kolk.vx = kolk.vy = 0;
     document.body.classList.add('maakt-kolk');
@@ -775,7 +779,7 @@
     wazig.style.opacity = blur.toFixed(3);
     scherp.style.opacity = (1 - blur * 0.85).toFixed(3);
 
-    kabelBijwerken(dt); tekenKabel();
+    if (!GSM) { kabelBijwerken(dt); tekenKabel(); }
     kolkStap(dt);
     ademStap(dt);
     wolkStap(dt);

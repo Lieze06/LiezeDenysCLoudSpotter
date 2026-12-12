@@ -189,8 +189,8 @@
     el.src = `${MAP}${naam}.webp`; el.alt = ''; el.draggable = false;
     el.className = 'zwever';
     el.style.width = `${wb}px`; el.style.height = `${hb}px`;
-    el.addEventListener('pointerenter', () => reageer(z));
-    el.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') reageer(z); });
+    el.addEventListener('pointerenter', () => { if (!z.vast) reageer(z); });
+    el.addEventListener('pointerdown', e => pak(z, e));
     z.el = el;
     laag.appendChild(el);
     zwevers.push(z);
@@ -220,6 +220,34 @@
     else if (z.reactie === 'draai') z.draai += z.zin * r(300, 520);
     else if (z.reactie === 'keer') { z.vx = -z.vx * r(1, 1.5); z.koers += Math.PI * 0.8; z.draai += r(-120, 120); }
     else { z.vy -= r(150, 230); z.draai += r(-200, 200); }
+  }
+
+  /* ---------- Vastnemen en weggooien ---------- */
+  function pak(z, e) {
+    if (!e.isPrimary || z.vast) return;
+    e.preventDefault(); e.stopPropagation();
+    try { z.el.setPointerCapture(e.pointerId); } catch (_) {}
+    z.vast = { id: e.pointerId, dx: z.x - e.clientX, dy: z.y - e.clientY, px: e.clientX, py: e.clientY, t: performance.now() };
+    z.vx = 0; z.vy = 0; z.groei = 0;
+    z.el.classList.add('vast');
+    const los = ev => {
+      if (!z.vast || ev.pointerId !== z.vast.id) return;
+      // loslaten: hij vliegt verder met de snelheid waarmee je hem gooide
+      const v = Math.hypot(z.vx, z.vy), vmax = 1400;
+      if (v > vmax) { z.vx *= vmax / v; z.vy *= vmax / v; }
+      z.draai = kl(z.vx * 0.35, -500, 500) + r(-60, 60);
+      z.vast = null; z.t = Math.min(z.t, 30); z.binnen = true;
+      z.el.classList.remove('vast');
+      z.el.removeEventListener('pointermove', zet); z.el.removeEventListener('pointerup', los); z.el.removeEventListener('pointercancel', los);
+    };
+    const zet = ev => {
+      if (!z.vast || ev.pointerId !== z.vast.id) return;
+      const nu = performance.now(), dt = Math.max(8, nu - z.vast.t) / 1000;
+      z.vx += ((ev.clientX - z.vast.px) / dt - z.vx) * 0.5;
+      z.vy += ((ev.clientY - z.vast.py) / dt - z.vy) * 0.5;
+      z.vast.px = ev.clientX; z.vast.py = ev.clientY; z.vast.t = nu;
+    };
+    z.el.addEventListener('pointermove', zet); z.el.addEventListener('pointerup', los); z.el.addEventListener('pointercancel', los);
   }
 
   /* ---------- Druppels van het ijsje ---------- */
@@ -278,6 +306,15 @@
     const rc = weerRect();
     for (let i = zwevers.length - 1; i >= 0; i--) {
       const z = zwevers[i], d = z.def, st = d.stijl;
+      if (z.vast) {
+        // je houdt hem vast: hij volgt je hand en zwaait een beetje mee
+        const v = z.vast;
+        if (performance.now() - v.t > 60) { z.vx *= Math.exp(-dt * 12); z.vy *= Math.exp(-dt * 12); }
+        z.x = v.px + v.dx; z.y = v.py + v.dy;
+        z.hoek += (kl(z.vx * 0.04, -35, 35) - z.hoek) * Math.min(1, dt * 8);
+        z.el.style.transform = `translate3d(${(z.x - z.wb / 2).toFixed(1)}px, ${(z.y - z.hb / 2).toFixed(1)}px, 0) rotate(${z.hoek.toFixed(1)}deg) scale(${(z.schaal * 1.06 * z.spiegel).toFixed(3)}, ${(z.schaal * 1.06).toFixed(3)})`;
+        continue;
+      }
       z.t += dt; z.fase += dt; z.reactieT = Math.max(0, (z.reactieT || 0) - dt);
       // 1. de lucht draagt hem: lichte voorwerpen volgen de wind snel, zware traag
       const [wx, wy] = windOp(z.x, z.y, tijd, w);

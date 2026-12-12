@@ -225,11 +225,13 @@ body.editie-7 {
 .zwever {
   position: absolute; left: 0; top: 0;
   max-width: none;
-  pointer-events: auto; cursor: default;
+  pointer-events: auto; cursor: grab; touch-action: none;
   will-change: transform, opacity;
   user-select: none; -webkit-user-drag: none;
   filter: drop-shadow(0 6px 10px rgba(0, 20, 60, .18));
 }
+
+.zwever.vast { cursor: grabbing; filter: drop-shadow(0 14px 18px rgba(0, 20, 60, .25)); }
 
 /* een druppel van het smeltende ijsje */
 .druppel {
