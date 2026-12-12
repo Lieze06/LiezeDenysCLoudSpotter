@@ -1,0 +1,97 @@
+/* =========================================================
+   VOORPAGINA — een levende wolkenwereld
+   De plaats van de voorwerpen komt uit Voorpagina.svg (1575 × 1024);
+   script.js zet alles op zijn plek en laat het bewegen.
+   ========================================================= */
+
+.hemel {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  touch-action: none;            /* gsm: slepen = wind, niet scrollen of zoomen */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.laag {
+  position: absolute;
+  inset: 0;
+}
+
+/* 1. de blauwe lucht */
+.lucht {
+  background: #2a7fd8 url(img/lucht.jpg) center / cover no-repeat;
+}
+
+/* 2 + 4. wolken: nooit in de weg bij het klikken */
+.wolken { pointer-events: none; z-index: 1; }
+.wolken--voor { z-index: 3; }
+
+.wolk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  will-change: transform;
+  -webkit-user-drag: none;
+}
+
+/* 3. de voorwerpen */
+.voorwerpen {
+  z-index: 2;
+  pointer-events: none;          /* enkel de voorwerpen zelf zijn klikbaar */
+  transition: opacity 1.2s var(--zacht);
+}
+.laden .voorwerpen { opacity: 0; }
+.is-terugkomst .voorwerpen { transition-duration: .4s; }
+
+.voorwerp {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  will-change: transform;
+  -webkit-touch-callout: none;
+}
+
+.voorwerp__beeld {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform .6s var(--zacht), filter 1.6s var(--zacht);
+}
+
+/* hover, toetsenbord of vinger: het voorwerp komt een beetje naar je toe */
+.voorwerp:hover .voorwerp__beeld,
+.voorwerp:focus-visible .voorwerp__beeld,
+.voorwerp.is-aangeraakt .voorwerp__beeld {
+  transform: scale(1.06);
+}
+.voorwerp:focus-visible .voorwerp__beeld {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, .95));
+}
+
+/* de wind wijst (zachtjes) een voorwerp aan */
+.voorwerp.is-geroepen .voorwerp__beeld {
+  filter: drop-shadow(0 0 16px rgba(255, 255, 255, .75));
+}
+
+/* labels uit het ontwerp */
+.voorwerp .l { fill: #001bdc; }
+.voorwerp .t {
+  fill: #001bdc;
+  font-family: "decoy", "Decoy", "Rockwell", "Roboto Slab", Georgia, serif;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voorwerp__beeld { transition: none; }
+}
