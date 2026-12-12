@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cloudspotter — Editie 6: Wolken Archief</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/img/wolkje.png">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="editie editie-6">
+
+  <h1 class="sr-only">Editie 6 — Wolken Archief</h1>
+
+  <!--
+    WOLKEN ARCHIEF
+    1. .stapel   de gekleurde mapjes (artboard 2) op de luchtfoto uit het ontwerp, één mapje per maand
+    2. .kaart    een geopend mapje (artboard 1): één grote foto, bladeren met de pijlen
+    Alle foto's, datums en coördinaten staan bovenaan in script.js (ARCHIEF).
+  -->
+  <main class="archief" id="archief">
+
+    <svg class="stapel" id="stapel" aria-label="Mapjes per maand"></svg>
+
+    <section class="kaart" id="kaart" aria-hidden="true">
+      <div class="kaart__vlak" id="vlak"></div>
+      <svg class="kaart__tab" id="tab" role="button" tabindex="-1" aria-label="Terug naar de mapjes"></svg>
+
+      <div class="kaart__fotos" id="fotos"></div>
+
+      <button class="pijl pijl--links" id="vorige" type="button" aria-label="Vorige foto">
+        <svg viewBox="113 437 58 58" aria-hidden="true">
+          <path d="M165.15,456.6c-13.62-.14-27.25-.08-40.87.19-4.6.09-5.95,5.95-2.27,8.39,4.05,2.68,7.55,5.81,10.76,9.44,3.85,4.35,10.19-2.04,6.36-6.36s-7.91-7.75-12.58-10.85l-2.27,8.39c13.62-.27,27.25-.33,40.87-.19,5.79.06,5.8-8.94,0-9h0Z"/>
+          <path d="M129.67,462.85c5.21-4.5,10.77-8.47,16.69-11.98,4.98-2.95.45-10.74-4.54-7.77-6.57,3.9-12.73,8.39-18.51,13.39-4.39,3.8,2,10.14,6.36,6.36h0Z"/>
+        </svg>
+      </button>
+      <button class="pijl pijl--rechts" id="volgende" type="button" aria-label="Volgende foto">
+        <svg viewBox="859 437 58 58" aria-hidden="true">
+          <path d="M865.45,474.03c13.62.14,27.25.08,40.87-.19,4.6-.09,5.95-5.95,2.27-8.39-4.05-2.68-7.55-5.81-10.76-9.44-3.85-4.35-10.19,2.04-6.36,6.36s7.91,7.75,12.58,10.85l2.27-8.39c-13.62.27-27.25.33-40.87.19-5.79-.06-5.8,8.94,0,9h0Z"/>
+          <path d="M900.93,467.78c-5.21,4.5-10.77,8.47-16.69,11.98-4.98,2.95-.45,10.74,4.54,7.77,6.57-3.9,12.73-8.39,18.51-13.39,4.39-3.8-2-10.14-6.36-6.36h0Z"/>
+        </svg>
+      </button>
+
+      <div class="kaart__info" id="info">
+        <p class="kaart__datum" id="datum"></p>
+        <a class="kaart__coord" id="coord" href="#" target="_blank" rel="noopener"></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Terug naar de voorpagina -->
+  <a class="terug" href="../../" aria-label="Terug naar de voorpagina">
+    <img src="../../assets/img/wolkje.png" alt="">
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
