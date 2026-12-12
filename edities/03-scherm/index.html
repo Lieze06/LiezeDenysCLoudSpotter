@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cloudspotter — Editie 3: De lucht stofzuigen</title>
+  <meta name="theme-color" content="#5aa9ef">
+  <link rel="icon" href="../../assets/img/wolkje.png">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="editie editie-3">
+
+  <h1 class="sr-only">Editie 3 — De lucht stofzuigen</h1>
+  <p class="sr-only">Sleep de ventilator door de lucht. Met de toetsen op de voet zet je hem aan (1, 2, 3) of uit; met de draaiknop wissel je tussen blazen en zuigen.</p>
+
+  <!--
+    LAGEN (van achter naar voor)
+    1. de lucht (achtergrond)       2. #wolken: canvas met de wolken en de luchtstroom
+    3. #kabel: de stroomkabel (SVG) 4. #ventilator: de ventilator, opgebouwd uit lagen:
+       zak (opgezogen wolken) · bladen (draaien) · romp · korf · toetsen · draaiknop
+  -->
+  <canvas class="wolken" id="wolken" aria-hidden="true"></canvas>
+
+  <svg class="kabel" id="kabel" aria-hidden="true">
+    <path class="kabel__schaduw" id="kabelSchaduw"/>
+    <path class="kabel__lijn" id="kabelLijn"/>
+    <path class="kabel__glans" id="kabelGlans"/>
+  </svg>
+
+  <div class="ventilator" id="ventilator" role="group" aria-label="Ventilator: sleep om te verplaatsen">
+    <div class="ventilator__draai" id="draai">
+      <div class="ventilator__beeld" id="beeld">
+
+        <!-- de wolkenzak achteraan: hier komen de opgezogen wolken in terecht -->
+        <svg class="zak" id="zak" viewBox="0 0 200 200" aria-hidden="true">
+          <path class="zak__vorm" id="zakVorm" d="M20,80 C20,40 60,20 100,25 C150,30 185,60 180,110 C175,160 130,185 85,180 C45,175 20,130 20,80 Z"/>
+          <g id="zakWolken"></g>
+          <path class="zak__glans" d="M55,55 C75,38 110,36 135,48"/>
+        </svg>
+
+        <div class="bladen" aria-hidden="true">
+          <div class="bladen__vlak" id="bladenVlak">
+            <img class="bladen__scherp" id="bladenScherp" src="img/bladen.webp" alt="">
+            <img class="bladen__wazig" id="bladenWazig" src="img/bladen-wazig.webp" alt="">
+          </div>
+        </div>
+        <img class="romp" src="img/ventilator-romp.webp" alt="" draggable="false">
+        <img class="korf" src="img/ventilator-korf.webp" alt="" draggable="false">
+
+        <!-- de vier pianotoetsen op de voet: uit · 1 · 2 · 3 -->
+        <button class="toets" data-stand="0" type="button" aria-label="Uit" aria-pressed="true"></button>
+        <button class="toets" data-stand="1" type="button" aria-label="Stand 1" aria-pressed="false"></button>
+        <button class="toets" data-stand="2" type="button" aria-label="Stand 2" aria-pressed="false"></button>
+        <button class="toets" data-stand="3" type="button" aria-label="Stand 3" aria-pressed="false"></button>
+
+        <!-- op een aanraakscherm: tik op het toetsenpaneel = volgende stand (de toetsen zelf zijn daar te klein) -->
+        <button class="paneel" id="paneel" type="button" aria-label="Volgende stand"></button>
+
+        <!-- draaiknop: blazen of zuigen -->
+        <button class="knop" id="knop" type="button" aria-label="Wissel tussen blazen en zuigen" aria-pressed="false">
+          <svg viewBox="0 0 100 64" aria-hidden="true">
+            <!-- opdruk op de voet: links blazen (streepjes naar buiten), rechts zuigen (spiraal naar binnen) -->
+            <g class="knop__opdruk">
+              <path d="M7,27 h10 M5,33 h13 M7,39 h10"/>
+              <path d="M93,33 m-6.5,0 a6.5,6.5 0 1,1 6.5,6.5 a4,4 0 1,1 -4,-4 a1.8,1.8 0 1,1 1.8,1.8"/>
+            </g>
+            <g class="knop__draai" id="knopDraai">
+              <circle cx="50" cy="33" r="23" class="knop__schaduw"/>
+              <circle cx="50" cy="32" r="22" class="knop__rand"/>
+              <circle cx="50" cy="32" r="17" class="knop__vlak"/>
+              <rect x="47.3" y="13" width="5.4" height="16" rx="2.7" class="knop__streep"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terug naar de voorpagina -->
+  <!-- op gsm: blaas in de microfoon om de wolken weg te duwen -->
+  <button class="adem" id="adem" type="button" aria-label="Blaas in je gsm om de wolken weg te blazen (zet de microfoon aan)" hidden>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h20a5 5 0 1 0-5-5M8 26h28a5 5 0 1 1-5 5M8 34h14"/></svg>
+  </button>
+  <a class="terug" href="../../" aria-label="Terug naar de voorpagina">
+    <img src="../../assets/img/wolkje.png" alt="">
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
