@@ -1,0 +1,50 @@
+/* =========================================================
+   EDITIE 2 — Wat zie jij in de wolken?
+   Een doorlopende wolkenlucht; sommige wolken veranderen
+   in wat ik erin herken.
+   ========================================================= */
+
+body.editie-2 { background: #2f74c4; }
+
+.hemel {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;            /* vegen = wind */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.laag { position: absolute; inset: 0; pointer-events: none; }
+#vormwolken { z-index: 2; }
+.laag--voor { z-index: 3; }
+
+/* 1. de luchtfoto: iets groter dan het scherm, zodat hij traag kan schuiven */
+.lucht {
+  inset: -4%;
+  background: url(img/lucht.jpg) center 40% / cover no-repeat;
+  will-change: transform;
+}
+
+/* losse wolken (cutouts van de voorpagina) */
+.wolk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  max-width: none;
+  will-change: transform, opacity;
+  -webkit-user-drag: none;
+}
+
+/* een wolk die van vorm verandert */
+.vormwolk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  pointer-events: auto;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+
